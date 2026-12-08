@@ -1,0 +1,20 @@
+---
+import { formatDate, type Post } from '../lib/posts';
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const { title, description, date, lang, tags } = post.data;
+---
+
+<li>
+  <a class="post-title" href={`/posts/${post.id}/`} lang={lang}>{title}</a>
+  <div class="meta">
+    <span class="badge">{lang === 'bn' ? 'বাংলা' : 'English'}</span>
+    <time datetime={date.toISOString()}>{formatDate(date, lang)}</time>
+    {tags.length > 0 && <span class="tags">{tags.map((t) => `#${t}`).join(' ')}</span>}
+  </div>
+  <p class="desc" lang={lang}>{description}</p>
+</li>

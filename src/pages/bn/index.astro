@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getPublishedPosts } from '../../lib/posts';
+
+const posts = await getPublishedPosts('bn');
+---
+
+<BaseLayout
+  title="বাংলা পোস্ট"
+  description="প্রযুক্তি নিয়ে বাংলা ব্লগ পোস্ট।"
+  lang="bn"
+>
+  <h1>বাংলা পোস্ট</h1>
+  <p class="lede">প্রযুক্তি নিয়ে বাংলায় লেখা।</p>
+  {
+    posts.length > 0 ? (
+      <ul class="post-list">
+        {posts.map((post) => (
+          <PostCard post={post} />
+        ))}
+      </ul>
+    ) : (
+      <p class="empty">শীঘ্রই প্রথম বাংলা পোস্ট আসছে।</p>
+    )
+  }
+</BaseLayout>

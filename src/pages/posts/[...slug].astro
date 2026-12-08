@@ -1,0 +1,42 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate, getPublishedPosts, type Post } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const { title, description, date, lang, tags } = post.data;
+const { Content } = await render(post);
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  lang={lang}
+  type="article"
+  publishedDate={date}
+  tags={tags}
+>
+  <article lang={lang}>
+    <h1>{title}</h1>
+    <div class="meta">
+      <span class="badge">{lang === 'bn' ? 'বাংলা' : 'English'}</span>
+      <time datetime={date.toISOString()}>{formatDate(date, lang)}</time>
+      {tags.length > 0 && <span class="tags">{tags.map((t) => `#${t}`).join(' ')}</span>}
+    </div>
+    <div class="body">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,59 @@
+:root {
+  --bg: #ffffff;
+  --fg: #171717;
+  --muted: #5f5f5f;
+  --border: #e5e5e5;
+  --accent: #0b5fff;
+  --badge-bg: #f0f0f0;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111111;
+    --fg: #ededed;
+    --muted: #a3a3a3;
+    --border: #2a2a2a;
+    --accent: #6ea8ff;
+    --badge-bg: #262626;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Bengali", "Hind Siliguri", sans-serif;
+  line-height: 1.65;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 44rem; margin: 0 auto; padding: 0 1.25rem; }
+header.site { border-bottom: 1px solid var(--border); }
+header.site .wrap {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 1rem; padding-top: 1.25rem; padding-bottom: 1.25rem; flex-wrap: wrap;
+}
+.brand { color: var(--fg); font-size: 1.35rem; font-weight: 700; }
+.brand:hover { text-decoration: none; }
+nav { display: flex; gap: 1rem; font-size: 0.95rem; }
+nav a { color: var(--muted); }
+main { padding: 2.5rem 0 4rem; }
+h1 { line-height: 1.25; font-size: 2rem; margin: 0 0 0.5rem; }
+.lede { color: var(--muted); margin: 0 0 2rem; }
+.post-list { list-style: none; margin: 0; padding: 0; }
+.post-list li { padding: 1.25rem 0; border-bottom: 1px solid var(--border); }
+.post-list li:first-child { padding-top: 0; }
+.post-title { font-size: 1.3rem; font-weight: 650; color: var(--fg); line-height: 1.35; }
+.meta { color: var(--muted); font-size: 0.875rem; display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; margin: 0.35rem 0; }
+.badge {
+  background: var(--badge-bg); color: var(--fg); border-radius: 999px;
+  padding: 0.05rem 0.55rem; font-size: 0.75rem; font-weight: 600;
+}
+.desc { color: var(--muted); margin: 0.25rem 0 0; }
+.tags { color: var(--muted); font-size: 0.85rem; }
+article .body { margin-top: 2rem; }
+article .body img { max-width: 100%; height: auto; }
+article .body pre { overflow-x: auto; padding: 1rem; border: 1px solid var(--border); border-radius: 0.5rem; }
+article .body code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; }
+.empty { color: var(--muted); }
+footer.site { border-top: 1px solid var(--border); color: var(--muted); font-size: 0.875rem; }
+footer.site .wrap { padding-top: 1.5rem; padding-bottom: 1.5rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
