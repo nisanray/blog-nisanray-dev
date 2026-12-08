@@ -12,6 +12,7 @@ const posts = defineCollection({
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
     number: z.number().int().positive().optional(),
+    image: z.string().optional(),
   }),
 });
 

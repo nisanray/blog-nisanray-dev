@@ -101,3 +101,13 @@ article .body blockquote {
 .empty { color: var(--muted); }
 footer.site { border-top: 1px solid var(--border); color: var(--muted); font-size: 0.875rem; }
 footer.site .wrap { padding-top: 1.5rem; padding-bottom: 1.5rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+
+.post-thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 21 / 9;
+  object-fit: cover;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  margin-bottom: 1rem;
+}

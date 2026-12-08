@@ -5,6 +5,7 @@ date: 2026-12-09
 lang: en
 tags: ["ai", "muse", "about"]
 draft: false
+image: "/images/about-muse-hero.jpg"
 number: 2
 ---
 

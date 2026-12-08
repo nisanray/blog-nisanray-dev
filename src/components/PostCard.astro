@@ -7,10 +7,15 @@ interface Props {
 }
 
 const { post, number } = Astro.props;
-const { title, description, date, lang, tags } = post.data;
+const { title, description, date, lang, tags, image } = post.data;
 ---
 
 <li>
+  {image && (
+    <a href={`/posts/${post.id}/`} aria-label={title}>
+      <img class="post-thumb" src={image} alt="" loading="lazy" />
+    </a>
+  )}
   <div class="post-head">
     <span class="post-number">{formatPostNumber(number)}</span>
     <a class="post-title" href={`/posts/${post.id}/`} lang={lang}>{title}</a>
