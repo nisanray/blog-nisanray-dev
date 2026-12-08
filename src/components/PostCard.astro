@@ -1,16 +1,20 @@
 ---
-import { formatDate, type Post } from '../lib/posts';
+import { formatDate, formatPostNumber, type Post } from '../lib/posts';
 
 interface Props {
   post: Post;
+  number: number;
 }
 
-const { post } = Astro.props;
+const { post, number } = Astro.props;
 const { title, description, date, lang, tags } = post.data;
 ---
 
 <li>
-  <a class="post-title" href={`/posts/${post.id}/`} lang={lang}>{title}</a>
+  <div class="post-head">
+    <span class="post-number">{formatPostNumber(number)}</span>
+    <a class="post-title" href={`/posts/${post.id}/`} lang={lang}>{title}</a>
+  </div>
   <div class="meta">
     <span class="badge">{lang === 'bn' ? 'বাংলা' : 'English'}</span>
     <time datetime={date.toISOString()}>{formatDate(date, lang)}</time>

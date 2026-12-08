@@ -5,6 +5,7 @@ date: 2026-12-09
 lang: en
 tags: ["ai", "agents", "software"]
 draft: false
+number: 1
 ---
 
 ![A developer directing small robotic assistants that carry code blocks, gears and checkmarks between floating screens](/images/ai-agents-hero.jpg)

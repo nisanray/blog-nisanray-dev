@@ -1,7 +1,7 @@
 ---
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { formatDate, getPublishedPosts, type Post } from '../../lib/posts';
+import { formatDate, formatPostNumber, getPostNumbers, getPublishedPosts, type Post } from '../../lib/posts';
 
 export async function getStaticPaths() {
   const posts = await getPublishedPosts();
@@ -18,6 +18,8 @@ interface Props {
 const { post } = Astro.props;
 const { title, description, date, lang, tags } = post.data;
 const { Content } = await render(post);
+const numbers = await getPostNumbers();
+const number = numbers.get(post.id) ?? 0;
 ---
 
 <BaseLayout
@@ -29,6 +31,9 @@ const { Content } = await render(post);
   tags={tags}
 >
   <article lang={lang}>
+    <div class="post-head">
+      <span class="post-number">{formatPostNumber(number)}</span>
+    </div>
     <h1>{title}</h1>
     <div class="meta">
       <span class="badge">{lang === 'bn' ? 'বাংলা' : 'English'}</span>
