@@ -111,3 +111,52 @@ footer.site .wrap { padding-top: 1.5rem; padding-bottom: 1.5rem; display: flex; 
   border: 1px solid var(--border);
   margin-bottom: 1rem;
 }
+
+/* --- UI polish --- */
+header.site {
+  position: sticky; top: 0; z-index: 10;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(12px);
+}
+.brand {
+  background: linear-gradient(90deg, var(--fg), var(--accent));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+nav a {
+  padding: 0.25rem 0.7rem; border-radius: 999px;
+  border: 1px solid transparent; transition: all 0.2s ease;
+}
+nav a:hover { border-color: var(--border); background: var(--surface); }
+.hero {
+  text-align: center;
+  padding: 2.5rem 1rem 2.75rem;
+  margin-bottom: 2.25rem;
+  border: 1px solid var(--border);
+  border-radius: 1.5rem;
+  background:
+    radial-gradient(28rem 14rem at 15% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%),
+    radial-gradient(28rem 14rem at 85% 100%, color-mix(in srgb, var(--accent-2) 22%, transparent), transparent 60%),
+    var(--surface);
+  box-shadow: var(--shadow);
+}
+.hero-kicker {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--accent-2); font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; font-size: 0.8rem; margin: 0 0 0.5rem;
+}
+.hero h1 { font-size: clamp(2.4rem, 7vw, 3.6rem); margin-bottom: 0.75rem; }
+.hero-slash { color: var(--accent-2); }
+.hero .lede { margin: 0 auto 1.25rem; max-width: 34rem; }
+.hero-chips { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; }
+.hero-chips span {
+  background: var(--badge-bg); color: var(--accent);
+  border-radius: 999px; padding: 0.2rem 0.8rem;
+  font-size: 0.85rem; font-weight: 700;
+}
+.post-list li { transition: transform 0.2s ease, box-shadow 0.2s ease; overflow: hidden; }
+.post-list li:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(0,0,0,0.16); }
+.post-thumb { transition: transform 0.35s ease; }
+.post-list li:hover .post-thumb { transform: scale(1.02); }
+article h1 { font-size: clamp(2rem, 6vw, 2.9rem); }
+article .body p { margin: 1.1rem 0; }
+::selection { background: var(--accent-2); color: #17202b; }

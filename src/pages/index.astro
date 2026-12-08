@@ -11,8 +11,16 @@ const numbers = await getPostNumbers();
   title="Nisan Ray — Blog"
   description="প্রযুক্তি নিয়ে বাংলা ও ইংরেজি ব্লগ। A bilingual Bangla and English blog about technology."
 >
-  <h1>ব্লগ / Blog</h1>
-  <p class="lede">প্রযুক্তি নিয়ে লেখা — বাংলায় ও ইংরেজিতে। Writing about technology, in Bangla and English.</p>
+  <section class="hero">
+    <p class="hero-kicker">blog.nisanray.dev</p>
+    <h1>ব্লগ <span class="hero-slash">/</span> Blog</h1>
+    <p class="lede">প্রযুক্তি নিয়ে লেখা — বাংলায় ও ইংরেজিতে। Writing about technology, in Bangla and English.</p>
+    <div class="hero-chips">
+      <span>{posts.length} posts</span>
+      <span>বাংলা + English</span>
+      <span>3× daily</span>
+    </div>
+  </section>
   {
     posts.length > 0 ? (
       <ul class="post-list">
