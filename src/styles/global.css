@@ -192,3 +192,34 @@ a.tags:hover { text-decoration: underline; }
 .related ul { padding-left: 1.2rem; }
 
 .ad-slot { margin: 1.5rem 0; min-height: 0; }
+
+/* --- Responsive --- */
+html, body { overflow-x: hidden; }
+img, video, iframe { max-width: 100%; }
+nav { flex-wrap: wrap; }
+article .body table { display: block; overflow-x: auto; max-width: 100%; }
+article .body { overflow-wrap: break-word; }
+@media (max-width: 640px) {
+  .wrap { padding: 0 1rem; }
+  header.site .wrap { flex-direction: column; align-items: flex-start; gap: 0.6rem; padding-top: 0.9rem; padding-bottom: 0.9rem; }
+  nav { gap: 0.35rem; font-size: 0.85rem; }
+  nav a { padding: 0.2rem 0.55rem; }
+  main { padding: 1.5rem 0 3rem; }
+  h1 { font-size: 1.7rem; }
+  .hero { padding: 1.75rem 1rem 2rem; border-radius: 1.1rem; margin-bottom: 1.5rem; }
+  .hero h1 { font-size: 2.2rem; }
+  .post-list li { padding: 1rem; border-radius: 0.85rem; }
+  .post-thumb { aspect-ratio: 16 / 9; }
+  .post-title { font-size: 1.15rem; }
+  .post-head { gap: 0.6rem; }
+  article .body { font-size: 1rem; }
+  .prev-next { flex-direction: column; }
+  footer.site .wrap { flex-direction: column; gap: 0.4rem; }
+  .chip { padding: 0.35rem 0.8rem; font-size: 0.9rem; }
+}
+@media (max-width: 380px) {
+  .brand { font-size: 1.15rem; }
+  nav { font-size: 0.8rem; }
+  .hero h1 { font-size: 1.9rem; }
+  .post-number { font-size: 0.75rem; }
+}
