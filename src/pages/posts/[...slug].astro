@@ -59,6 +59,10 @@ const related = all.filter((p) => p.id !== post.id &&
         <ul>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
       </aside>
     )}
+    </aside>
+    <div class="body">
+      <Content />
+    </div>
     <aside class="author-box">
       <div class="author-avatar">NR</div>
       <div><strong>Nisan Ray</strong>
@@ -82,10 +86,6 @@ const related = all.filter((p) => p.id !== post.id &&
         </ul>
       </section>
     )}
-    </aside>
-    <div class="body">
-      <Content />
-    </div>
     <section class="comments">
       <h2>{lang === 'bn' ? 'মন্তব্য' : 'Comments'}</h2>
       <script is:inline src="https://utteranc.es/client.js" repo="nisanray/blog-nisanray-dev" issue-term="pathname" label="comment" theme="preferred-color-scheme" crossorigin="anonymous" async></script>

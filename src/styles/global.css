@@ -342,3 +342,13 @@ article .body { font-size: 1.12rem; line-height: 1.85; }
   .comments, .share-row, .prev-next { clear: both; }
 }
 @media (max-width: 1023px) { .post-sidebar { margin-top: 1.5rem; } }
+
+/* --- Post grid: TOC sidebar beside body only --- */
+@media (min-width: 900px) {
+  article { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; column-gap: 2.5rem; }
+  article > .post-head, article > h1, article > .meta, article > .post-hero,
+  article > .author-box, article > .subscribe-box, article > .related,
+  article > .comments, article > .share-row, article > .prev-next { grid-column: 1 / -1; }
+  article > .body { grid-column: 1; grid-row: 5; margin-top: 0; }
+  article > .post-sidebar { grid-column: 2; grid-row: 5; float: none; width: auto; margin: 0; position: sticky; top: 5.5rem; align-self: start; }
+}
