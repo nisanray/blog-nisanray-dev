@@ -52,14 +52,13 @@ const related = all.filter((p) => p.id !== post.id &&
       <time datetime={date.toISOString()}>{formatDate(date, lang)}</time>
       {tags.length > 0 && <span class="tags">{tags.map((t) => `#${t}`).join(' ')}</span>}
     </div>
+    {image && <img class="post-hero" src={image} alt="" />}
+    <aside class="post-sidebar">
     {toc.length >= 3 && (
       <aside class="toc"><strong>{lang === 'bn' ? 'সূচিপত্র' : 'Contents'}</strong>
         <ul>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
       </aside>
     )}
-    <div class="body">
-      <Content />
-    </div>
     <aside class="author-box">
       <div class="author-avatar">NR</div>
       <div><strong>Nisan Ray</strong>
@@ -75,6 +74,18 @@ const related = all.filter((p) => p.id !== post.id &&
         </form>
       )}
     </aside>
+    {related.length > 0 && (
+      <section class="related">
+        <h2>Related posts</h2>
+        <ul>
+          {related.map((p) => <li><a href={`/posts/${p.id}/`}>{formatPostNumber(numbers.get(p.id) ?? 0)} {p.data.title}</a></li>)}
+        </ul>
+      </section>
+    )}
+    </aside>
+    <div class="body">
+      <Content />
+    </div>
     <section class="comments">
       <h2>{lang === 'bn' ? 'মন্তব্য' : 'Comments'}</h2>
       <script is:inline src="https://utteranc.es/client.js" repo="nisanray/blog-nisanray-dev" issue-term="pathname" label="comment" theme="preferred-color-scheme" crossorigin="anonymous" async></script>
@@ -96,13 +107,5 @@ const related = all.filter((p) => p.id !== post.id &&
       {prev && <a href={`/posts/${prev.id}/`}>← {formatPostNumber(numbers.get(prev.id) ?? 0)} {prev.data.title}</a>}
       {next && <a href={`/posts/${next.id}/`}>{formatPostNumber(numbers.get(next.id) ?? 0)} {next.data.title} →</a>}
     </nav>
-    {related.length > 0 && (
-      <section class="related">
-        <h2>Related posts</h2>
-        <ul>
-          {related.map((p) => <li><a href={`/posts/${p.id}/`}>{formatPostNumber(numbers.get(p.id) ?? 0)} {p.data.title}</a></li>)}
-        </ul>
-      </section>
-    )}
   </article>
 </BaseLayout>

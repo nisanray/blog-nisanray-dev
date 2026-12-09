@@ -331,3 +331,14 @@ article, .breadcrumbs { max-width: 54rem; }
 .btn-ghost { border: 1px solid rgba(255,255,255,0.55); color: #ffffff; }
 .btn-primary:hover, .btn-ghost:hover { text-decoration: none; filter: brightness(1.1); }
 @media (max-width: 640px) { .hero { padding: 2.25rem 1.25rem; } }
+
+/* --- Post page: full-width with sidebar --- */
+article, .breadcrumbs { max-width: none; }
+.post-hero { width: 100%; max-height: 26rem; object-fit: cover; border-radius: 1.25rem; margin: 1.5rem 0; }
+article .body { font-size: 1.12rem; line-height: 1.85; }
+@media (min-width: 1024px) {
+  .post-sidebar { float: right; width: 19rem; margin: 2rem 0 1.5rem 2.5rem; position: sticky; top: 5.5rem; }
+  .post-sidebar .toc, .post-sidebar .author-box, .post-sidebar .subscribe-box, .post-sidebar .related { margin-top: 0; margin-bottom: 1.25rem; }
+  .comments, .share-row, .prev-next { clear: both; }
+}
+@media (max-width: 1023px) { .post-sidebar { margin-top: 1.5rem; } }
