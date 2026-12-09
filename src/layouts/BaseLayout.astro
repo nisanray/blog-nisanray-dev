@@ -61,8 +61,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     {adsenseClient && <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient}`} crossorigin="anonymous"></script>}
+    <script is:inline>
+      try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+    </script>
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div id="reading-progress" aria-hidden="true"></div>
     <header class="site">
       <div class="wrap">
         <a class="brand" href="/">Nisan Ray</a>
@@ -77,10 +82,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
           <a href="/about/">About</a>
           <a href="/rss.xml">RSS</a>
           <a href="/privacy/">Privacy</a>
+          <button id="theme-toggle" type="button" aria-label="Toggle dark mode">◐</button>
         </nav>
       </div>
     </header>
-    <main>
+    <main id="main">
       <div class="wrap">
         <slot />
       </div>
@@ -88,8 +94,25 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <footer class="site">
       <div class="wrap">
         <span>© {new Date().getFullYear()} Nisan Ray</span>
-        <span><a href="https://nisanray.dev">nisanray.dev</a></span>
+        <span class="footer-links"><a href="/categories/">Categories</a> · <a href="/tags/">Tags</a> · <a href="/archive/">Archive</a> · <a href="/rss.xml">RSS</a> · <a href="/privacy/">Privacy</a> · <a href="https://nisanray.dev">nisanray.dev</a></span>
       </div>
     </footer>
+    <button id="back-to-top" type="button" aria-label="Back to top">↑</button>
+    <script is:inline>
+      const rootEl = document.documentElement;
+      document.getElementById('theme-toggle')?.addEventListener('click', () => {
+        const dark = rootEl.dataset.theme ? rootEl.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        rootEl.dataset.theme = dark ? 'light' : 'dark';
+        try { localStorage.setItem('theme', rootEl.dataset.theme); } catch (e) {}
+      });
+      const bar = document.getElementById('reading-progress');
+      const topBtn = document.getElementById('back-to-top');
+      addEventListener('scroll', () => {
+        const max = document.body.scrollHeight - innerHeight;
+        bar.style.width = (max > 0 ? (scrollY / max) * 100 : 0) + '%';
+        topBtn.classList.toggle('show', scrollY > 600);
+      }, { passive: true });
+      topBtn.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+    </script>
   </body>
 </html>

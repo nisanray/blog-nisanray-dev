@@ -223,3 +223,62 @@ article .body { overflow-wrap: break-word; }
   .hero h1 { font-size: 1.9rem; }
   .post-number { font-size: 0.75rem; }
 }
+
+/* --- Premium UI pack --- */
+:root[data-theme="dark"] {
+  --bg: #0b1220; --surface: #111a2c; --fg: #edf2f5; --muted: #9fb0bd;
+  --border: #22314a; --accent: #2dd4bf; --accent-2: #f5b95c;
+  --badge-bg: #17303a; --number-bg: #f5b95c; --number-fg: #17202b;
+  --shadow: 0 10px 30px rgba(0,0,0,0.35);
+}
+:root[data-theme="light"] {
+  --bg: #f7f3ea; --surface: #fffdf7; --fg: #17202b; --muted: #5d6a76;
+  --border: #e3dac7; --accent: #0b7c86; --accent-2: #d98a1f;
+  --badge-bg: #e6f2f1; --number-bg: #17202b; --number-fg: #f5b95c;
+  --shadow: 0 10px 30px rgba(23,32,43,0.08);
+}
+.wrap { max-width: 64rem; }
+article { max-width: 46rem; margin: 0 auto; }
+.breadcrumbs { max-width: 46rem; margin: 0 auto 1rem; color: var(--muted); font-size: 0.9rem; }
+@media (min-width: 900px) {
+  .post-list { grid-template-columns: 1fr 1fr; }
+  .post-list li:first-child { grid-column: 1 / -1; }
+  .post-list li:first-child .post-thumb { aspect-ratio: 21 / 8; }
+  .post-list li:first-child .post-title { font-size: 1.7rem; }
+}
+.section-title { margin: 0 0 0.5rem; font-size: 1.5rem; letter-spacing: -0.02em; }
+#reading-progress {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 50;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+#theme-toggle {
+  background: var(--surface); color: var(--fg); border: 1px solid var(--border);
+  border-radius: 999px; width: 2rem; height: 2rem; cursor: pointer; font-size: 1rem; line-height: 1;
+}
+#back-to-top {
+  position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 50;
+  width: 2.75rem; height: 2.75rem; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--border); background: var(--surface); color: var(--fg);
+  box-shadow: var(--shadow); font-size: 1.1rem;
+  opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
+}
+#back-to-top.show { opacity: 1; pointer-events: auto; }
+.skip-link {
+  position: absolute; left: -999px; top: 0; background: var(--surface);
+  padding: 0.5rem 1rem; z-index: 60; border-radius: 0 0 0.5rem 0;
+}
+.skip-link:focus { left: 0; }
+.share-row {
+  display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap;
+  border-top: 1px solid var(--border); margin-top: 2.5rem; padding-top: 1.25rem;
+  color: var(--muted); font-weight: 600; font-size: 0.95rem;
+}
+.share-row a, .share-row button {
+  border: 1px solid var(--border); background: var(--surface); color: var(--fg);
+  border-radius: 999px; padding: 0.3rem 0.9rem; cursor: pointer; font: inherit; font-size: 0.9rem;
+}
+.share-row a:hover, .share-row button:hover { border-color: var(--accent); text-decoration: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}

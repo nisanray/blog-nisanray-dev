@@ -39,6 +39,7 @@ const related = all.filter((p) => p.id !== post.id &&
   tags={tags}
   image={image}
 >
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href={`/categories/${post.data.category.toLowerCase()}/`}>{post.data.category}</a> / <span>{formatPostNumber(number)}</span></nav>
   <article lang={lang}>
     <div class="post-head">
       <span class="post-number">{formatPostNumber(number)}</span>
@@ -52,6 +53,18 @@ const related = all.filter((p) => p.id !== post.id &&
     <div class="body">
       <Content />
     </div>
+    <div class="share-row">
+      <span>Share:</span>
+      <a target="_blank" rel="noopener" href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent('https://blog.nisanray.dev/posts/' + post.id + '/')}`}>X</a>
+      <a target="_blank" rel="noopener" href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent('https://blog.nisanray.dev/posts/' + post.id + '/')}`}>Facebook</a>
+      <a target="_blank" rel="noopener" href={`https://wa.me/?text=${encodeURIComponent(title + ' https://blog.nisanray.dev/posts/' + post.id + '/')}`}>WhatsApp</a>
+      <button type="button" id="copy-link">Copy link</button>
+    </div>
+    <script is:inline>
+      document.getElementById('copy-link')?.addEventListener('click', async (e) => {
+        try { await navigator.clipboard.writeText(location.href); e.target.textContent = 'Copied'; } catch (err) {}
+      });
+    </script>
     <AdSlot />
     <nav class="prev-next" aria-label="More posts">
       {prev && <a href={`/posts/${prev.id}/`}>← {formatPostNumber(numbers.get(prev.id) ?? 0)} {prev.data.title}</a>}
