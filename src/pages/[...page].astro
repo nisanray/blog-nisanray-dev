@@ -27,8 +27,12 @@ const numbers = await getPostNumbers();
       <span>বাংলা + English</span>
       <span>10× daily tech news</span>
     </div>
+    <div class="hero-cta">
+      <a class="btn-primary" href="#latest">Latest posts</a>
+      <a class="btn-ghost" href="/categories/problem-solve/">Problem Solve</a>
+    </div>
   </section>)}
-  <h2 class="section-title">Latest posts</h2>
+  <h2 class="section-title" id="latest">Latest posts</h2>
   <p class="sort-row">Sort: <strong>Newest first</strong> · <a href="/oldest/">Oldest first</a> · <a href="/archive/">Archive</a></p>
   {
     posts.length > 0 ? (
