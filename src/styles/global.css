@@ -282,3 +282,15 @@ article { max-width: 46rem; margin: 0 auto; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
 }
+
+.pagination { display: flex; gap: 1rem; justify-content: center; align-items: center; margin-top: 2rem; color: var(--muted); font-weight: 600; }
+.pagination a { border: 1px solid var(--border); background: var(--surface); border-radius: 999px; padding: 0.35rem 1rem; }
+.toc { background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1rem 1.4rem; margin-top: 1.5rem; box-shadow: var(--shadow); }
+.toc ul { margin: 0.5rem 0 0; padding-left: 1.2rem; }
+.author-box { display: flex; gap: 1rem; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.1rem 1.4rem; margin-top: 2.5rem; box-shadow: var(--shadow); }
+.author-box p { margin: 0.2rem 0 0; color: var(--muted); }
+.author-avatar { flex: none; width: 3.2rem; height: 3.2rem; border-radius: 999px; display: grid; place-items: center; font-weight: 800; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #0b1220; }
+.subscribe-box { border: 1px dashed var(--accent); border-radius: 1rem; padding: 1.1rem 1.4rem; margin-top: 1rem; background: color-mix(in srgb, var(--accent) 7%, transparent); }
+.subscribe-box p { margin: 0.2rem 0 0; color: var(--muted); }
+html { scroll-behavior: smooth; }
+article .body h2 { scroll-margin-top: 5rem; }

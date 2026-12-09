@@ -4,7 +4,13 @@ import PostCard from '../components/PostCard.astro';
 import AdSlot from '../components/AdSlot.astro';
 import { getPostNumbers, getPublishedPosts } from '../lib/posts';
 
-const posts = await getPublishedPosts();
+export async function getStaticPaths({ paginate }: any) {
+  const posts = await getPublishedPosts();
+  return paginate(posts, { pageSize: 12 });
+}
+const { page } = Astro.props;
+const posts = page.data;
+const total = page.total;
 const numbers = await getPostNumbers();
 ---
 
@@ -12,16 +18,16 @@ const numbers = await getPostNumbers();
   title="Nisan Ray — Blog"
   description="প্রযুক্তি নিয়ে বাংলা ও ইংরেজি ব্লগ। A bilingual Bangla and English blog about technology."
 >
-  <section class="hero">
+  {page.currentPage === 1 && (<section class="hero">
     <p class="hero-kicker">blog.nisanray.dev</p>
     <h1>ব্লগ <span class="hero-slash">/</span> Blog</h1>
     <p class="lede">প্রযুক্তি নিয়ে লেখা — বাংলায় ও ইংরেজিতে। Writing about technology, in Bangla and English.</p>
     <div class="hero-chips">
-      <span>{posts.length} posts</span>
+      <span>{total} posts</span>
       <span>বাংলা + English</span>
       <span>10× daily tech news</span>
     </div>
-  </section>
+  </section>)}
   <h2 class="section-title">Latest posts</h2>
   <p class="sort-row">Sort: <strong>Newest first</strong> · <a href="/oldest/">Oldest first</a> · <a href="/archive/">Archive</a></p>
   {
@@ -36,4 +42,9 @@ const numbers = await getPostNumbers();
       <p class="empty">শীঘ্রই প্রথম পোস্ট আসছে। First post coming soon.</p>
     )
   }
+  <nav class="pagination" aria-label="Pagination">
+    {page.url.prev && <a href={page.url.prev}>← Newer</a>}
+    <span>Page {page.currentPage} of {page.lastPage}</span>
+    {page.url.next && <a href={page.url.next}>Older →</a>}
+  </nav>
 </BaseLayout>

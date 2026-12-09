@@ -20,12 +20,24 @@ const {
   tags = [],
   image = '/images/ai-agents-hero.jpg',
 } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
 const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT;
 const ogImage = new URL(image, Astro.site);
+const jsonLd = type === 'article' ? {
+  '@context': 'https://schema.org', '@type': 'Article',
+  headline: title, description, image: ogImage.toString(),
+  datePublished: publishedDate?.toISOString(),
+  author: { '@type': 'Person', name: 'Nisan Ray', url: 'https://nisanray.dev' },
+  publisher: { '@type': 'Organization', name: 'Nisan Ray — Blog' },
+  mainEntityOfPage: canonical.toString(), keywords: tags.join(', '),
+} : {
+  '@context': 'https://schema.org', '@type': 'WebSite',
+  name: 'Nisan Ray — Blog', url: Astro.site?.toString(), inLanguage: ['bn', 'en'],
+};
 
 const siteName = 'Nisan Ray — Blog';
 const pageTitle = title === siteName ? title : `${title} · ${siteName}`;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+
 ---
 
 <!doctype html>
@@ -33,6 +45,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b1220" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />

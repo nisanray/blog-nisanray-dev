@@ -18,7 +18,8 @@ interface Props {
 
 const { post } = Astro.props;
 const { title, description, date, lang, tags, image } = post.data;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
+const toc = headings.filter((h) => h.depth === 2);
 const numbers = await getPostNumbers();
 const number = numbers.get(post.id) ?? 0;
 const all = await getPublishedPosts();
@@ -50,9 +51,23 @@ const related = all.filter((p) => p.id !== post.id &&
       <time datetime={date.toISOString()}>{formatDate(date, lang)}</time>
       {tags.length > 0 && <span class="tags">{tags.map((t) => `#${t}`).join(' ')}</span>}
     </div>
+    {toc.length >= 3 && (
+      <aside class="toc"><strong>{lang === 'bn' ? 'সূচিপত্র' : 'Contents'}</strong>
+        <ul>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+      </aside>
+    )}
     <div class="body">
       <Content />
     </div>
+    <aside class="author-box">
+      <div class="author-avatar">NR</div>
+      <div><strong>Nisan Ray</strong>
+      <p>{lang === 'bn' ? 'প্রযুক্তি নিয়ে বাংলা ও ইংরেজিতে লেখেন।' : 'Writes about technology in Bangla and English.'} <a href="/about/">About</a> · <a href="https://nisanray.dev">nisanray.dev</a></p></div>
+    </aside>
+    <aside class="subscribe-box">
+      <strong>{lang === 'bn' ? 'নতুন পোস্ট মিস করবেন না' : 'Never miss a post'}</strong>
+      <p>{lang === 'bn' ? 'দিনে ১০টি টেক নিউজ পোস্ট। RSS দিয়ে ফলো করুন।' : '10 tech-news posts a day. Follow via RSS.'} <a href="/rss.xml">RSS feed</a></p>
+    </aside>
     <div class="share-row">
       <span>Share:</span>
       <a target="_blank" rel="noopener" href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent('https://blog.nisanray.dev/posts/' + post.id + '/')}`}>X</a>
