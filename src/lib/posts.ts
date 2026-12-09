@@ -17,11 +17,14 @@ export async function getPublishedPosts(lang?: 'bn' | 'en'): Promise<Post[]> {
 }
 
 export function formatDate(date: Date, lang: 'bn' | 'en'): string {
-  return date.toLocaleDateString(lang === 'bn' ? 'bn-BD' : 'en-US', {
+  return date.toLocaleString(lang === 'bn' ? 'bn-BD' : 'en-US', {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
-    timeZone: 'UTC',
+    hour: 'numeric',
+    minute: '2-digit',
+    hour12: true,
+    timeZone: 'Asia/Dhaka',
   });
 }
 

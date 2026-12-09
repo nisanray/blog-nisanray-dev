@@ -1,7 +1,7 @@
 ---
 title: "AI Agents Are Changing How Software Gets Built"
 description: "AI is moving from autocomplete to agents that plan, act and verify. Here is what that changes for developers, and where humans still matter most."
-date: 2026-12-09
+date: 2026-12-09T01:35:00+06:00
 lang: en
 tags: ["ai", "agents", "software"]
 draft: false

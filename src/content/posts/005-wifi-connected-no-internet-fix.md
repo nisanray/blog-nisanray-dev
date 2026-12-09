@@ -1,7 +1,7 @@
 ---
 title: "Wi-Fi says connected, but nothing loads? Start here"
 description: "Full Wi-Fi bars and no internet is a common complaint in tech-help groups. The fix depends on one quick check first: is it just your phone, or every device in the house?"
-date: 2026-12-09
+date: 2026-12-09T12:00:00+06:00
 lang: en
 tags: ["wifi", "android", "iphone", "router", "troubleshooting"]
 draft: false
