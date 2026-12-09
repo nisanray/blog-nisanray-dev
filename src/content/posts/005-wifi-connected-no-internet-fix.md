@@ -27,6 +27,8 @@ Before changing any setting, try loading a page on another device on the same Wi
 
 Google's own Wi-Fi troubleshooting guide starts with exactly this split, and it is the step most people skip.
 
+![Router restart often clears the fault](/images/wifi-router-fix.jpg)
+
 ## If every device is offline
 
 Restart the network gear properly, once, in order:
