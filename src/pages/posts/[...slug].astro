@@ -17,7 +17,7 @@ interface Props {
 }
 
 const { post } = Astro.props;
-const { title, description, date, lang, tags } = post.data;
+const { title, description, date, lang, tags, image } = post.data;
 const { Content } = await render(post);
 const numbers = await getPostNumbers();
 const number = numbers.get(post.id) ?? 0;
@@ -37,6 +37,7 @@ const related = all.filter((p) => p.id !== post.id &&
   type="article"
   publishedDate={date}
   tags={tags}
+  image={image}
 >
   <article lang={lang}>
     <div class="post-head">
