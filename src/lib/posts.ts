@@ -9,7 +9,11 @@ export async function getPublishedPosts(lang?: 'bn' | 'en'): Promise<Post[]> {
     if (lang && data.lang !== lang) return false;
     return true;
   });
-  return posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  return posts.sort((a, b) =>
+    b.data.date.valueOf() - a.data.date.valueOf() ||
+    (b.data.number ?? 0) - (a.data.number ?? 0) ||
+    b.id.localeCompare(a.id),
+  );
 }
 
 export function formatDate(date: Date, lang: 'bn' | 'en'): string {

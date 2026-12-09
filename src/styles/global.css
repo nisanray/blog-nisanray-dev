@@ -294,3 +294,19 @@ article { max-width: 46rem; margin: 0 auto; }
 .subscribe-box p { margin: 0.2rem 0 0; color: var(--muted); }
 html { scroll-behavior: smooth; }
 article .body h2 { scroll-margin-top: 5rem; }
+
+/* --- Full-width desktop layout --- */
+.wrap { max-width: 80rem; padding: 0 2rem; }
+article, .breadcrumbs { max-width: 54rem; }
+.post-list li { display: flex; flex-direction: column; height: 100%; }
+@media (min-width: 700px) and (max-width: 1099px) {
+  .post-list { grid-template-columns: 1fr 1fr; }
+  .post-list li:first-child { grid-column: 1 / -1; }
+}
+@media (min-width: 1100px) {
+  .post-list { grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+  .post-list li:first-child { grid-column: span 2; }
+  .post-list li:first-child .post-thumb { aspect-ratio: 21 / 9; }
+  .hero { padding: 3.5rem 2rem; }
+}
+@media (max-width: 640px) { .wrap { padding: 0 1rem; } }
