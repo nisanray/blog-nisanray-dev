@@ -5,6 +5,7 @@ date: 2026-12-09
 lang: bn
 tags: ["ai", "agents", "bangla"]
 draft: false
+category: "AI"
 image: "/images/ai-agent-bangla-hero.jpg"
 number: 3
 ---

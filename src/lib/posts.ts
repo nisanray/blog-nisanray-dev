@@ -44,3 +44,35 @@ export async function getPostNumbers(): Promise<Map<string, number>> {
 export function formatPostNumber(n: number): string {
   return `#${String(n).padStart(3, '0')}`;
 }
+
+export function slugify(value: string): string {
+  return value.toLowerCase().trim().replace(/[^a-z0-9\u0980-\u09FF]+/g, '-').replace(/^-+|-+$/g, '');
+}
+
+export async function getTags(): Promise<{ name: string; slug: string; count: number }[]> {
+  const posts = await getPublishedPosts();
+  const map = new Map<string, { name: string; slug: string; count: number }>();
+  for (const post of posts) for (const tag of post.data.tags) {
+    const slug = slugify(tag);
+    const entry = map.get(slug) ?? { name: tag, slug, count: 0 };
+    entry.count++; map.set(slug, entry);
+  }
+  return [...map.values()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+}
+
+export async function getCategories(): Promise<{ name: string; slug: string; count: number }[]> {
+  const posts = await getPublishedPosts();
+  const map = new Map<string, { name: string; slug: string; count: number }>();
+  for (const post of posts) {
+    const slug = slugify(post.data.category);
+    const entry = map.get(slug) ?? { name: post.data.category, slug, count: 0 };
+    entry.count++; map.set(slug, entry);
+  }
+  return [...map.values()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+}
+
+export function readingTime(body: string | undefined, lang: 'bn' | 'en'): string {
+  const words = (body ?? '').split(/\s+/).filter(Boolean).length;
+  const mins = Math.max(1, Math.round(words / 180));
+  return lang === 'bn' ? `${mins} মিনিট পড়া` : `${mins} min read`;
+}

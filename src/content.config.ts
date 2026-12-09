@@ -13,6 +13,7 @@ const posts = defineCollection({
     draft: z.boolean().default(false),
     number: z.number().int().positive().optional(),
     image: z.string().optional(),
+    category: z.string().default('AI'),
   }),
 });
 

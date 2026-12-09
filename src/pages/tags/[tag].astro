@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getPostNumbers, getPublishedPosts, getTags, slugify } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const tags = await getTags();
+  return tags.map((tag) => ({ params: { tag: tag.slug }, props: { name: tag.name } }));
+}
+const { name } = Astro.props;
+const posts = (await getPublishedPosts()).filter((post) =>
+  post.data.tags.some((t) => slugify(t) === Astro.params.tag));
+const numbers = await getPostNumbers();
+---
+<BaseLayout title={`#${name}`} description={`Blog posts tagged ${name}.`}>
+  <h1>#{name}</h1>
+  <p class="lede">{posts.length} post{posts.length === 1 ? '' : 's'} with this tag.</p>
+  <ul class="post-list">
+    {posts.map((post) => <PostCard post={post} number={numbers.get(post.id) ?? 0} />)}
+  </ul>
+</BaseLayout>

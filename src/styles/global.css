@@ -160,3 +160,33 @@ nav a:hover { border-color: var(--border); background: var(--surface); }
 article h1 { font-size: clamp(2rem, 6vw, 2.9rem); }
 article .body p { margin: 1.1rem 0; }
 ::selection { background: var(--accent-2); color: #17202b; }
+
+.badge-cat { background: color-mix(in srgb, var(--accent-2) 18%, transparent); color: var(--accent-2); }
+a.tags:hover { text-decoration: underline; }
+.chip-grid { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.chip {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0.45rem 1rem; font-weight: 700; color: var(--fg); box-shadow: var(--shadow);
+}
+.chip span { color: var(--accent-2); font-family: ui-monospace, Menlo, monospace; }
+.chip:hover { border-color: var(--accent); text-decoration: none; }
+.archive-month { margin: 2rem 0 1rem; }
+.sort-row { color: var(--muted); margin: 0 0 1.25rem; }
+.search-box {
+  width: 100%; padding: 0.85rem 1.1rem; font-size: 1rem;
+  border: 1px solid var(--border); border-radius: 0.9rem;
+  background: var(--surface); color: var(--fg); margin-bottom: 1rem;
+}
+.search-box:focus { outline: 2px solid var(--accent); }
+#search-results > div { display: contents; }
+.about-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 1rem; padding: 1.4rem; box-shadow: var(--shadow);
+}
+.prev-next {
+  display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  border-top: 1px solid var(--border); margin-top: 2.5rem; padding-top: 1.25rem;
+  font-weight: 600;
+}
+.related { margin-top: 2rem; }
+.related ul { padding-left: 1.2rem; }

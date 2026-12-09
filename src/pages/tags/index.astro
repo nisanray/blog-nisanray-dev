@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getTags } from '../../lib/posts';
+const tags = await getTags();
+---
+<BaseLayout title="Tags" description="Browse blog posts by tag.">
+  <h1>Tags</h1>
+  <p class="lede">Browse posts by topic tag.</p>
+  <div class="chip-grid">
+    {tags.map((tag) => <a class="chip" href={`/tags/${tag.slug}/`}>#{tag.name} <span>{tag.count}</span></a>)}
+  </div>
+</BaseLayout>

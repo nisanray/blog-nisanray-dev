@@ -1,5 +1,5 @@
 ---
-import { formatDate, formatPostNumber, type Post } from '../lib/posts';
+import { formatDate, formatPostNumber, readingTime, slugify, type Post } from '../lib/posts';
 
 interface Props {
   post: Post;
@@ -7,7 +7,7 @@ interface Props {
 }
 
 const { post, number } = Astro.props;
-const { title, description, date, lang, tags, image } = post.data;
+const { title, description, date, lang, tags, image, category } = post.data;
 ---
 
 <li>
@@ -22,8 +22,10 @@ const { title, description, date, lang, tags, image } = post.data;
   </div>
   <div class="meta">
     <span class="badge">{lang === 'bn' ? 'বাংলা' : 'English'}</span>
+    <a class="badge badge-cat" href={`/categories/${slugify(category)}/`}>{category}</a>
+    <span>{readingTime(post.body, lang)}</span>
     <time datetime={date.toISOString()}>{formatDate(date, lang)}</time>
-    {tags.length > 0 && <span class="tags">{tags.map((t) => `#${t}`).join(' ')}</span>}
+    {tags.map((t) => <a class="tags" href={`/tags/${slugify(t)}/`}>#{t}</a>)}
   </div>
   <p class="desc" lang={lang}>{description}</p>
 </li>

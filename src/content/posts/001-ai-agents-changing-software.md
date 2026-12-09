@@ -5,6 +5,7 @@ date: 2026-12-09
 lang: en
 tags: ["ai", "agents", "software"]
 draft: false
+category: "AI"
 image: "/images/ai-agents-hero.jpg"
 number: 1
 ---

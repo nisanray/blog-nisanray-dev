@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getPostNumbers, getPublishedPosts } from '../../lib/posts';
+
+const posts = [...(await getPublishedPosts())].reverse();
+const numbers = await getPostNumbers();
+---
+<BaseLayout title="Oldest first" description="Blog posts sorted oldest first.">
+  <h1>Oldest first</h1>
+  <p class="lede">Sorted by date, oldest to newest. <a href="/">Sort newest first</a></p>
+  <ul class="post-list">
+    {posts.map((post) => <PostCard post={post} number={numbers.get(post.id) ?? 0} />)}
+  </ul>
+</BaseLayout>

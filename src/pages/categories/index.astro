@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCategories } from '../../lib/posts';
+const categories = await getCategories();
+---
+<BaseLayout title="Categories" description="Browse blog posts by category.">
+  <h1>Categories</h1>
+  <p class="lede">Browse posts by category.</p>
+  <div class="chip-grid">
+    {categories.map((cat) => <a class="chip" href={`/categories/${cat.slug}/`}>{cat.name} <span>{cat.count}</span></a>)}
+  </div>
+</BaseLayout>

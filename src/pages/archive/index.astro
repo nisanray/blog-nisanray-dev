@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getPostNumbers, getPublishedPosts } from '../../lib/posts';
+
+const posts = await getPublishedPosts();
+const numbers = await getPostNumbers();
+const groups = new Map<string, typeof posts>();
+for (const post of posts) {
+  const key = post.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', timeZone: 'UTC' });
+  groups.set(key, [...(groups.get(key) ?? []), post]);
+}
+---
+<BaseLayout title="Archive" description="All blog posts grouped by month.">
+  <h1>Archive</h1>
+  <p class="lede">Every post, newest first. <a href="/oldest/">Sort oldest first</a></p>
+  {[...groups.entries()].map(([month, monthPosts]) => (
+    <section>
+      <h2 class="archive-month">{month}</h2>
+      <ul class="post-list">
+        {monthPosts.map((post) => <PostCard post={post} number={numbers.get(post.id) ?? 0} />)}
+      </ul>
+    </section>
+  ))}
+</BaseLayout>

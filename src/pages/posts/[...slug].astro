@@ -20,6 +20,13 @@ const { title, description, date, lang, tags } = post.data;
 const { Content } = await render(post);
 const numbers = await getPostNumbers();
 const number = numbers.get(post.id) ?? 0;
+const all = await getPublishedPosts();
+const byNumber = [...all].sort((a, b) => (numbers.get(a.id) ?? 0) - (numbers.get(b.id) ?? 0));
+const idx = byNumber.findIndex((p) => p.id === post.id);
+const prev = idx > 0 ? byNumber[idx - 1] : null;
+const next = idx >= 0 && idx < byNumber.length - 1 ? byNumber[idx + 1] : null;
+const related = all.filter((p) => p.id !== post.id &&
+  (p.data.category === post.data.category || p.data.tags.some((t) => post.data.tags.includes(t)))).slice(0, 3);
 ---
 
 <BaseLayout
@@ -43,5 +50,17 @@ const number = numbers.get(post.id) ?? 0;
     <div class="body">
       <Content />
     </div>
+    <nav class="prev-next" aria-label="More posts">
+      {prev && <a href={`/posts/${prev.id}/`}>← {formatPostNumber(numbers.get(prev.id) ?? 0)} {prev.data.title}</a>}
+      {next && <a href={`/posts/${next.id}/`}>{formatPostNumber(numbers.get(next.id) ?? 0)} {next.data.title} →</a>}
+    </nav>
+    {related.length > 0 && (
+      <section class="related">
+        <h2>Related posts</h2>
+        <ul>
+          {related.map((p) => <li><a href={`/posts/${p.id}/`}>{formatPostNumber(numbers.get(p.id) ?? 0)} {p.data.title}</a></li>)}
+        </ul>
+      </section>
+    )}
   </article>
 </BaseLayout>
