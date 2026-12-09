@@ -20,6 +20,7 @@ const { post } = Astro.props;
 const { title, description, date, lang, tags, image } = post.data;
 const { Content, headings } = await render(post);
 const toc = headings.filter((h) => h.depth === 2);
+const buttondownUser = import.meta.env.PUBLIC_BUTTONDOWN_USERNAME;
 const numbers = await getPostNumbers();
 const number = numbers.get(post.id) ?? 0;
 const all = await getPublishedPosts();
@@ -67,7 +68,17 @@ const related = all.filter((p) => p.id !== post.id &&
     <aside class="subscribe-box">
       <strong>{lang === 'bn' ? 'নতুন পোস্ট মিস করবেন না' : 'Never miss a post'}</strong>
       <p>{lang === 'bn' ? 'দিনে ১০টি টেক নিউজ পোস্ট। RSS দিয়ে ফলো করুন।' : '10 tech-news posts a day. Follow via RSS.'} <a href="/rss.xml">RSS feed</a></p>
+      {buttondownUser && (
+        <form class="newsletter-form" action={`https://buttondown.com/api/emails/embed-subscribe/${buttondownUser}`} method="post" target="_blank">
+          <input type="email" name="email" required placeholder={lang === 'bn' ? 'তোমার email' : 'Your email'} />
+          <button type="submit">{lang === 'bn' ? 'Subscribe করো' : 'Subscribe'}</button>
+        </form>
+      )}
     </aside>
+    <section class="comments">
+      <h2>{lang === 'bn' ? 'মন্তব্য' : 'Comments'}</h2>
+      <script is:inline src="https://utteranc.es/client.js" repo="nisanray/blog-nisanray-dev" issue-term="pathname" label="comment" theme="preferred-color-scheme" crossorigin="anonymous" async></script>
+    </section>
     <div class="share-row">
       <span>Share:</span>
       <a target="_blank" rel="noopener" href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent('https://blog.nisanray.dev/posts/' + post.id + '/')}`}>X</a>
