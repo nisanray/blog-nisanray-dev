@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
 import { formatDate, formatPostNumber, getPostNumbers, getPublishedPosts, type Post } from '../../lib/posts';
 
 export async function getStaticPaths() {
@@ -50,6 +51,7 @@ const related = all.filter((p) => p.id !== post.id &&
     <div class="body">
       <Content />
     </div>
+    <AdSlot />
     <nav class="prev-next" aria-label="More posts">
       {prev && <a href={`/posts/${prev.id}/`}>← {formatPostNumber(numbers.get(prev.id) ?? 0)} {prev.data.title}</a>}
       {next && <a href={`/posts/${next.id}/`}>{formatPostNumber(numbers.get(next.id) ?? 0)} {next.data.title} →</a>}

@@ -190,3 +190,5 @@ a.tags:hover { text-decoration: underline; }
 }
 .related { margin-top: 2rem; }
 .related ul { padding-left: 1.2rem; }
+
+.ad-slot { margin: 1.5rem 0; min-height: 0; }

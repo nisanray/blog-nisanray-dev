@@ -1,0 +1,17 @@
+---
+// Renders a Google AdSense slot only when PUBLIC_ADSENSE_CLIENT is set
+// (e.g. ca-pub-1234567890123456). Until then it renders nothing, so the
+// blog stays clean while AdSense approval is pending.
+const client = import.meta.env.PUBLIC_ADSENSE_CLIENT;
+const { slot = '' } = Astro.props;
+---
+{client && (
+  <div class="ad-slot">
+    <ins class="adsbygoogle" style="display:block"
+      data-ad-client={client}
+      data-ad-slot={slot}
+      data-ad-format="auto"
+      data-full-width-responsive="true"></ins>
+    <script is:inline>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+)}

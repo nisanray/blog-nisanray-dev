@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
+import AdSlot from '../components/AdSlot.astro';
 import { getPostNumbers, getPublishedPosts } from '../lib/posts';
 
 const posts = await getPublishedPosts();
@@ -24,7 +25,8 @@ const numbers = await getPostNumbers();
   <p class="sort-row">Sort: <strong>Newest first</strong> · <a href="/oldest/">Oldest first</a> · <a href="/archive/">Archive</a></p>
   {
     posts.length > 0 ? (
-      <ul class="post-list">
+      <AdSlot />
+  <ul class="post-list">
         {posts.map((post) => (
           <PostCard post={post} number={numbers.get(post.id) ?? 0} />
         ))}
