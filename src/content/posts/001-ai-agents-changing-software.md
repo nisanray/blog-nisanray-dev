@@ -10,7 +10,6 @@ image: "/images/ai-agents-hero.jpg"
 number: 1
 ---
 
-![A developer directing small robotic assistants that carry code blocks, gears and checkmarks between floating screens](/images/ai-agents-hero.jpg)
 
 *The developer's job is shifting from typing every line to directing the work.*
 

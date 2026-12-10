@@ -10,7 +10,6 @@ image: "/images/claude-dwarf-planet-hero.jpg"
 number: 7
 ---
 
-![A small icy world glowing faintly in a crowded star field beyond Neptune, traced by a thin amber orbit line](/images/claude-dwarf-planet-hero.jpg)
 
 *The object had been sitting in public telescope images for years. Nobody had noticed it.*
 

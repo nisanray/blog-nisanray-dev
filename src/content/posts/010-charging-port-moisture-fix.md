@@ -10,7 +10,6 @@ image: "/images/charging-port-moisture-hero.jpg"
 number: 10
 ---
 
-![চার্জিং পোর্টের কাছে পানির ফোঁটা আর পাশে খোলা চার্জিং কেবলসহ একটি ফোন](/images/charging-port-moisture-hero.jpg)
 
 *পোর্ট ভেজা থাকলে ফোন চার্জ নিতে অস্বীকার করে — এটা নষ্ট হওয়া নয়, সুরক্ষা।*
 

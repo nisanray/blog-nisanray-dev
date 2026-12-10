@@ -10,7 +10,6 @@ image: "/images/one-earbud-silent-hero.jpg"
 number: 9
 ---
 
-![A pair of wireless earbuds by an open case, one glowing with sound and the other dim and silent](/images/one-earbud-silent-hero.jpg)
 
 *One side sings, the other says nothing. It rarely means the pair is finished.*
 

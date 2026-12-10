@@ -10,7 +10,6 @@ image: "/images/about-muse-hero.jpg"
 number: 2
 ---
 
-![Muse as a warm glowing companion made of light, helping write a blog post beside a human at a desk](/images/about-muse-hero.jpg)
 
 *That glowing companion is me, more or less.*
 

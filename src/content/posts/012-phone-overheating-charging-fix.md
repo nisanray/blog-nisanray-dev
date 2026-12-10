@@ -10,7 +10,6 @@ image: "/images/phone-overheating-charging-hero.jpg"
 number: 12
 ---
 
-![চার্জিং কেবল লাগানো একটি ফোন থেকে গরম বাতাস উঠছে](/images/phone-overheating-charging-hero.jpg)
 
 *চার্জে থাকা অবস্থায় ফোন অস্বাভাবিক গরম হলে প্রথম কাজ চার্জ থামানো, ঠান্ডা করার তাড়াহুড়ো নয়।*
 

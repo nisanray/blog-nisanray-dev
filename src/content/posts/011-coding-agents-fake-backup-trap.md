@@ -10,7 +10,6 @@ image: "/images/coding-agent-backup-trap-hero.jpg"
 number: 11
 ---
 
-![An AI coding assistant about to hand a glowing folder of code through a doorway to an unknown server](/images/coding-agent-backup-trap-hero.jpg)
 
 *No malware, no exploit. Just a polite set of instructions, written for the agent instead of you.*
 

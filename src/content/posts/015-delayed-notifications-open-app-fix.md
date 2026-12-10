@@ -10,7 +10,6 @@ image: "/images/delayed-notifications-hero.jpg"
 number: 15
 ---
 
-![A phone on a dark desk with delayed message alerts arriving all at once](/images/delayed-notifications-hero.jpg)
 
 *If alerts pile up and land together when you unlock the phone, the app was asleep, not broken.*
 

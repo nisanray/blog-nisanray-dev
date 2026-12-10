@@ -10,7 +10,6 @@ image: "/images/chatgpt-query-energy-hero.jpg"
 number: 13
 ---
 
-![A glowing chat bubble above rows of data-center servers, with a small bolt of electricity and a water droplet beside it](/images/chatgpt-query-energy-hero.jpg)
 
 *Fifteen seconds of television, or a little over two minutes. Which one you quote depends on which average you pick.*
 

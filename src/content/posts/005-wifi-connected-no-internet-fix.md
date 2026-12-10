@@ -10,7 +10,6 @@ image: "/images/wifi-no-internet-hero.jpg"
 number: 5
 ---
 
-![A phone showing a glowing Wi-Fi symbol with a small warning mark, a home router behind it in midnight teal light](/images/wifi-no-internet-hero.jpg)
 
 *Full bars, no internet. The icon is only telling you half the story.*
 
