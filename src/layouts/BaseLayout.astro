@@ -77,7 +77,10 @@ const pageTitle = title === siteName ? title : `${title} · ${siteName}`;
     <meta name="twitter:description" content={description} />
     {adsenseClient && <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient}`} crossorigin="anonymous"></script>}
     <script is:inline>
-      try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+      try {
+        const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t;
+        const s = localStorage.getItem('style'); if (s === 'paper' || s === 'teal') document.documentElement.dataset.style = s;
+      } catch (e) {}
     </script>
   </head>
   <body>
@@ -97,6 +100,10 @@ const pageTitle = title === siteName ? title : `${title} · ${siteName}`;
           <a href="/about/">About</a>
           <a href="/rss.xml">RSS</a>
           <a href="/privacy/">Privacy</a>
+          <span class="style-switch" role="group" aria-label="Site style">
+            <button type="button" data-style-option="teal" aria-pressed="true">Teal</button>
+            <button type="button" data-style-option="paper" aria-pressed="false">Paper</button>
+          </span>
           <button id="theme-toggle" type="button" aria-label="Toggle dark mode">◐</button>
         </nav>
       </div>
@@ -120,6 +127,17 @@ const pageTitle = title === siteName ? title : `${title} · ${siteName}`;
         rootEl.dataset.theme = dark ? 'light' : 'dark';
         try { localStorage.setItem('theme', rootEl.dataset.theme); } catch (e) {}
       });
+      const styleButtons = document.querySelectorAll('[data-style-option]');
+      const syncStyleButtons = () => {
+        const current = rootEl.dataset.style === 'paper' ? 'paper' : 'teal';
+        styleButtons.forEach((btn) => btn.setAttribute('aria-pressed', String(btn.dataset.styleOption === current)));
+      };
+      styleButtons.forEach((btn) => btn.addEventListener('click', () => {
+        rootEl.dataset.style = btn.dataset.styleOption;
+        try { localStorage.setItem('style', btn.dataset.styleOption); } catch (e) {}
+        syncStyleButtons();
+      }));
+      syncStyleButtons();
       const bar = document.getElementById('reading-progress');
       const topBtn = document.getElementById('back-to-top');
       addEventListener('scroll', () => {
