@@ -585,3 +585,9 @@ html[data-style="paper"] .side-latest a:hover .side-title { color: var(--blue); 
 html[data-style="paper"] .side-cats li a:hover { color: var(--blue); }
 html[data-style="paper"] .side-tags a { background: #fff; }
 html[data-style="paper"] .side-tags a:hover { border-color: var(--ink); color: var(--ink); }
+
+/* Search results: always two columns on tablet and desktop */
+@media (min-width: 700px) {
+  #search-results.post-list { grid-template-columns: 1fr 1fr; }
+  #search-results.post-list > li:first-child { grid-column: auto; }
+}
