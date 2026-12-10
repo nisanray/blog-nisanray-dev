@@ -127,6 +127,10 @@ const pageTitle = title === siteName ? title : `${title} · ${siteName}`;
         rootEl.dataset.theme = dark ? 'light' : 'dark';
         try { localStorage.setItem('theme', rootEl.dataset.theme); } catch (e) {}
       });
+      document.querySelectorAll('nav a[href^="/"]').forEach((a) => {
+        const href = a.getAttribute('href');
+        if (href === location.pathname || (href !== '/' && location.pathname.startsWith(href))) a.setAttribute('aria-current', 'page');
+      });
       const styleButtons = document.querySelectorAll('[data-style-option]');
       const syncStyleButtons = () => {
         const current = rootEl.dataset.style === 'paper' ? 'paper' : 'teal';
