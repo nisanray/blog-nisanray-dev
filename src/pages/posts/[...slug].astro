@@ -21,7 +21,6 @@ const { title, description, date, lang, tags, image } = post.data;
 const { Content, headings } = await render(post);
 const toc = headings.filter((h) => h.depth === 2);
 const buttondownUser = import.meta.env.PUBLIC_BUTTONDOWN_USERNAME;
-const cusdisAppId = import.meta.env.PUBLIC_CUSDIS_APP_ID;
 const numbers = await getPostNumbers();
 const number = numbers.get(post.id) ?? 0;
 const all = await getPublishedPosts();
@@ -87,14 +86,10 @@ const related = all.filter((p) => p.id !== post.id &&
         </ul>
       </section>
     )}
-    {cusdisAppId && (
-      <section class="comments">
-        <h2>{lang === 'bn' ? 'মন্তব্য' : 'Comments'}</h2>
-        <p class="comments-note">{lang === 'bn' ? 'Login ছাড়াই শুধু নাম লিখে মন্তব্য করুন।' : 'Comment with just a name, no login needed.'}</p>
-        <div id="cusdis_thread" data-host="https://cusdis.com" data-app-id={cusdisAppId} data-page-id={post.id} data-page-url={`https://blog.nisanray.dev/posts/${post.id}/`} data-page-title={title} data-theme="auto"></div>
-        <script is:inline async defer src="https://cusdis.com/js/cusdis.es.js"></script>
-      </section>
-    )}
+    <section class="comments">
+      <h2>{lang === 'bn' ? 'মন্তব্য' : 'Comments'}</h2>
+      <script is:inline src="https://utteranc.es/client.js" repo="nisanray/blog-nisanray-dev" issue-term="pathname" label="comment" theme="preferred-color-scheme" crossorigin="anonymous" async></script>
+    </section>
     <div class="share-row">
       <span>Share:</span>
       <a target="_blank" rel="noopener" href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent('https://blog.nisanray.dev/posts/' + post.id + '/')}`}>X</a>
