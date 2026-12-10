@@ -2,7 +2,7 @@
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AdSlot from '../../components/AdSlot.astro';
-import { formatDate, formatPostNumber, getPostNumbers, getPublishedPosts, type Post } from '../../lib/posts';
+import { formatDate, formatPostNumber, getPostNumbers, getPublishedPosts, slugify, type Post } from '../../lib/posts';
 
 export async function getStaticPaths() {
   const posts = await getPublishedPosts();
@@ -30,6 +30,15 @@ const prev = idx > 0 ? byNumber[idx - 1] : null;
 const next = idx >= 0 && idx < byNumber.length - 1 ? byNumber[idx + 1] : null;
 const related = all.filter((p) => p.id !== post.id &&
   (p.data.category === post.data.category || p.data.tags.some((t) => post.data.tags.includes(t)))).slice(0, 3);
+const latest = [...byNumber].reverse().filter((p) => p.id !== post.id).slice(0, 5);
+const categoryCounts = new Map<string, number>();
+const tagCounts = new Map<string, number>();
+for (const p of all) {
+  categoryCounts.set(p.data.category, (categoryCounts.get(p.data.category) ?? 0) + 1);
+  for (const t of p.data.tags) tagCounts.set(t, (tagCounts.get(t) ?? 0) + 1);
+}
+const categories = [...categoryCounts.entries()].sort((a, b) => b[1] - a[1]);
+const topTags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12);
 ---
 
 <BaseLayout
@@ -41,7 +50,7 @@ const related = all.filter((p) => p.id !== post.id &&
   tags={tags}
   image={image}
 >
-  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href={`/categories/${post.data.category.toLowerCase()}/`}>{post.data.category}</a> / <span>{formatPostNumber(number)}</span></nav>
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href={`/categories/${slugify(post.data.category)}/`}>{post.data.category}</a> / <span>{formatPostNumber(number)}</span></nav>
   <article lang={lang}>
     <div class="post-head">
       <span class="post-number">{formatPostNumber(number)}</span>
@@ -53,16 +62,41 @@ const related = all.filter((p) => p.id !== post.id &&
       {tags.length > 0 && <span class="tags">{tags.map((t) => `#${t}`).join(' ')}</span>}
     </div>
     {image && <img class="post-hero" src={image} alt="" />}
-    <aside class="post-sidebar">
-    {toc.length >= 3 && (
-      <aside class="toc"><strong>{lang === 'bn' ? 'সূচিপত্র' : 'Contents'}</strong>
-        <ul>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
-      </aside>
-    )}
-    </aside>
     <div class="body">
       <Content />
     </div>
+    <aside class="post-sidebar">
+      {toc.length >= 3 && (
+        <section class="side-card toc"><strong>{lang === 'bn' ? 'সূচিপত্র' : 'Contents'}</strong>
+          <ul>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+        </section>
+      )}
+      <section class="side-card side-latest">
+        <strong>{lang === 'bn' ? 'সর্বশেষ পোস্ট' : 'Latest posts'}</strong>
+        <ul>
+          {latest.map((p) => (
+            <li>
+              <a href={`/posts/${p.id}/`}>
+                <span class="side-num">{formatPostNumber(numbers.get(p.id) ?? 0)}</span>
+                <span class="side-title">{p.data.title}</span>
+                <time datetime={p.data.date.toISOString()}>{formatDate(p.data.date, lang)}</time>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section class="side-card side-cats">
+        <strong>{lang === 'bn' ? 'ক্যাটাগরি' : 'Categories'}</strong>
+        <ul>
+          {categories.map(([name, count]) => (
+            <li><a href={`/categories/${slugify(name)}/`}>{name}<span>{count}</span></a></li>
+          ))}
+        </ul>
+        <div class="side-tags">
+          {topTags.map(([tag]) => <a href={`/tags/${slugify(tag)}/`}>#{tag}</a>)}
+        </div>
+      </section>
+    </aside>
     <aside class="author-box">
       <div class="author-avatar">NR</div>
       <div><strong>Nisan Ray</strong>
